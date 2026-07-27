@@ -1,0 +1,9 @@
+# Copy this file to terraform.tfvars and update values
+
+aws_region = "ap-northeast-2"
+
+tags = {
+  Project   = "hybrid-k8s"
+  ManagedBy = "terraform"
+  Foo       = "Bar"
+}
