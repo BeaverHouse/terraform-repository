@@ -4,7 +4,8 @@ Route53 호스트 존 및 ExternalDNS / cert-manager 용 IAM 리소스를 관리
 
 ## 관리 리소스
 
-- Route53 호스트 존: `haulrest.me`, `tinyclover.com` (개인 도메인 2개)
+- Route53 호스트 존: `haulrest.me`, `tinyclover.com`, `batorment.com`
+- Route53 A record: `batorment.com` (OKE gateway)
 - IAM User `dns-manager-user` (+ 정책, Access Key)
 
 ## 장기 AWS Access Key 사용 배경
@@ -37,6 +38,11 @@ aws sts get-caller-identity --profile personal
 
 state는 Postgres backend에 저장합니다.[^1]
 
+연결 문자열은 Supabase 대시보드 **Connect**의 **Session pooler** 값을 씁니다. IPv4로 접속되면서 Terraform state 잠금도 유지되는 연결은 이것뿐입니다.
+
+- Direct connection은 IPv4 add-on이 없으면 IPv6로만 열려, IPv6 경로가 없는 네트워크에서는 `no route to host`로 실패합니다.[^2]
+- Transaction pooler는 IPv4로 열리지만, Terraform이 state 잠금에 쓰는 세션 단위 advisory lock을 유지하지 못합니다.
+
 ```bash
 export PG_CONN_STR="postgres://username:password@hostname:port/database?sslmode=require"
 ```
@@ -59,3 +65,4 @@ terraform output dns_manager_secret_access_key  # sensitive
 ExternalDNS / cert-manager Secret에 위 값을 주입해 사용합니다.
 
 [^1]: https://developer.hashicorp.com/terraform/language/backend/pg
+[^2]: https://supabase.com/docs/guides/troubleshooting/supabase--your-network-ipv4-and-ipv6-compatibility-cHe3BP
