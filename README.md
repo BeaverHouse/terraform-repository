@@ -28,6 +28,10 @@ Personal [Terraform](https://www.terraform.io/) resources and operational notes.
 
 The repository contains reusable notes and personal infrastructure resources.
 
+## Public by Design
+
+This repository is public on purpose. It is the real Terraform code of the infrastructure I run, published to show my infrastructure work as it is. Nothing in it is a secret, and [AGENTS.md](./AGENTS.md) holds the rule that keeps it so.
+
 <br>
 
 ## Documentation

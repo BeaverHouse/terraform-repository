@@ -1,26 +1,30 @@
 # IAM Policy for DNS management (ExternalDNS + cert-manager)
 data "aws_iam_policy_document" "dns_manager_policy" {
-  # Route53 permissions for ExternalDNS
+  # Record access, only in the zones this module manages
   statement {
     effect = "Allow"
     actions = [
       "route53:ChangeResourceRecordSets",
-      "route53:ListHostedZones",
-      "route53:ListResourceRecordSets",
-      "route53:ListHostedZonesByName",
-      "route53:GetChange"
+      "route53:ListResourceRecordSets"
     ]
-    resources = ["*"]
+    resources = [for zone in aws_route53_zone.domains : zone.arn]
   }
-  
-  # Additional permissions for cert-manager ACME DNS challenge
+
+  # Zone lookup, which Route 53 cannot limit to a zone
   statement {
     effect = "Allow"
     actions = [
-      "route53:GetChange",
+      "route53:ListHostedZones",
       "route53:ListHostedZonesByName"
     ]
     resources = ["*"]
+  }
+
+  # Status of a submitted change, which cert-manager waits on
+  statement {
+    effect    = "Allow"
+    actions   = ["route53:GetChange"]
+    resources = ["arn:aws:route53:::change/*"]
   }
 }
 
@@ -30,15 +34,15 @@ resource "aws_iam_user" "dns_manager_user" {
   path = "/"
 
   tags = merge(var.tags, {
-    Name = "dns-manager-user"
+    Name    = "dns-manager-user"
     Purpose = "ExternalDNS and cert-manager"
   })
 }
 
 # IAM Policy attachment
 resource "aws_iam_user_policy" "dns_manager_policy" {
-  name = "dns-manager-policy"
-  user = aws_iam_user.dns_manager_user.name
+  name   = "dns-manager-policy"
+  user   = aws_iam_user.dns_manager_user.name
   policy = data.aws_iam_policy_document.dns_manager_policy.json
 }
 
