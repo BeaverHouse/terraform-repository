@@ -46,11 +46,6 @@ resource "aws_iam_user_policy" "dns_manager_policy" {
   policy = data.aws_iam_policy_document.dns_manager_policy.json
 }
 
-# Retired key, kept active until both clusters use the 2612 key
-resource "aws_iam_access_key" "dns_manager_access_key" {
-  user = aws_iam_user.dns_manager_user.name
-}
-
 # IAM Access Key for the user
 resource "aws_iam_access_key" "dns_manager_access_key_2612" {
   user = aws_iam_user.dns_manager_user.name
