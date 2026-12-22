@@ -6,6 +6,7 @@ Route53 호스트 존 및 ExternalDNS / cert-manager 용 IAM 리소스를 관리
 
 - Route53 호스트 존: `haulrest.me`, `tinyclover.com`, `batorment.com`
 - Route53 A record: `batorment.com` (OKE gateway)
+- Route53 MX and TXT records: `tinyclover.com` (ImprovMX email forwarding, SPF, Google site verification)
 - IAM User `dns-manager-user` (+ 정책, Access Key)
 
 ## 장기 AWS Access Key 사용 배경
