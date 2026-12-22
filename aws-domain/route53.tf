@@ -36,11 +36,6 @@ resource "aws_route53_record" "tinyclover_mx" {
 }
 
 # Route 53 keeps one TXT set per name, so SPF shares it with Google site verification
-import {
-  to = aws_route53_record.tinyclover_txt
-  id = "${aws_route53_zone.domains["tinyclover.com"].zone_id}_tinyclover.com_TXT"
-}
-
 resource "aws_route53_record" "tinyclover_txt" {
   zone_id = aws_route53_zone.domains["tinyclover.com"].zone_id
   name    = "tinyclover.com"
